@@ -15,6 +15,12 @@ function getHumanChoice() {
   return humanSide;
 }
 
+function bothTurn() {
+  const humanSelection = getHumanChoice();
+  const computerSelection = getComputerChoice();
+  playRound(humanSelection, computerSelection);
+}
+
 let humanScore = 0;
 let computerScore = 0;
 
@@ -31,22 +37,26 @@ function playRound(humanChoice, computerChoice) {
     || humanChoice === "scissors" && computerChoice === "paper") {
     alert(`You win! Computer picked ${computerChoice}.`);
     humanScore++;
-  } else {
+  } else if (computerChoice === humanChoice) {
     alert(`A tie! You both picked ${humanChoice}.`);
+  } else {
+    alert(`You typed '${humanChoice}', please pick rock, paper, or scissors. The round will restarted`);
+    bothTurn();
   }
 }
 
-const humanSelection = getHumanChoice();
-const computerSelection = getComputerChoice();
-
 function playGame() {
-  playRound(humanSelection, computerSelection);
+  bothTurn();
+  bothTurn();
+  bothTurn();
+  bothTurn();
+  bothTurn();
   if (humanScore > computerScore) {
-    alert("You win!");
+    alert(`You win! you: ${humanScore}, computer: ${computerScore}`);
   } else if (humanScore < computerScore) {
-    alert("You lose!");
+    alert(`You lose! computer: ${computerScore}, you: ${humanScore}`);
   } else {
-    alert("It's a tie!");
+    alert(`It's a tie! computer: ${computerScore}, you: ${humanScore}`);
   }
 }
 
