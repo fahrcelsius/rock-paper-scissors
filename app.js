@@ -1,10 +1,3 @@
-console.log("")
-
-// let user decide between rock, paper and scissors
-// at the same time, computer decide too, which one it decide.
-// tells the computer that rock beat scissors, scissors beat paper, and paper beat rock
-// after the comparison of both sides, the computer shows the result.
-
 function getComputerChoice() {
   let computerSide = Math.random();
   if (computerSide <= 0.33) {
@@ -26,14 +19,35 @@ let humanScore = 0;
 let computerScore = 0;
 
 function playRound(humanChoice, computerChoice) {
-  humanChoice.toLowerCase();
-  computerChoice.toLowerCase();
-  if (humanChoice === "rock" && computerChoice === "paper") {
-    alert("You lose! Paper beats rock");
+  humanChoice = humanChoice.toLowerCase();
+  computerChoice = computerChoice.toLowerCase();
+  if (humanChoice === "rock" && computerChoice === "paper"
+    || humanChoice === "paper" && computerChoice === "scissors"
+    || humanChoice === "scissors" && computerChoice === "rock") {
+    alert(`You lose! Computer picked ${computerChoice}.`);
+    computerScore++;
+  } else if (humanChoice === "rock" && computerChoice === "scissors"
+    || humanChoice === "paper" && computerChoice === "rock"
+    || humanChoice === "scissors" && computerChoice === "paper") {
+    alert(`You win! Computer picked ${computerChoice}.`);
+    humanScore++;
+  } else {
+    alert(`A tie! You both picked ${humanChoice}.`);
   }
 }
 
 const humanSelection = getHumanChoice();
 const computerSelection = getComputerChoice();
 
-playRound(humanSelection, computerSelection);
+function playGame() {
+  playRound(humanSelection, computerSelection);
+  if (humanScore > computerScore) {
+    alert("You win!");
+  } else if (humanScore < computerScore) {
+    alert("You lose!");
+  } else {
+    alert("It's a tie!");
+  }
+}
+
+playGame();
