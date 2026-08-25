@@ -45,19 +45,19 @@ function playRound(humanChoice, computerChoice) {
   }
 }
 
-function playGame() {
-  bothTurn();
-  bothTurn();
-  bothTurn();
-  bothTurn();
-  bothTurn();
-  if (humanScore > computerScore) {
-    alert(`You win! you: ${humanScore}, computer: ${computerScore}`);
-  } else if (humanScore < computerScore) {
-    alert(`You lose! computer: ${computerScore}, you: ${humanScore}`);
-  } else {
-    alert(`It's a tie! computer: ${computerScore}, you: ${humanScore}`);
-  }
-}
+// function playGame() {
+//   bothTurn();
+//   bothTurn();
+//   bothTurn();
+//   bothTurn();
+//   bothTurn();
+//   if (humanScore > computerScore) {
+//     alert(`You win! you: ${humanScore}, computer: ${computerScore}`);
+//   } else if (humanScore < computerScore) {
+//     alert(`You lose! computer: ${computerScore}, you: ${humanScore}`);
+//   } else {
+//     alert(`It's a tie! computer: ${computerScore}, you: ${humanScore}`);
+//   }
+// }
 
-playGame();
+bothTurn();
