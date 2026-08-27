@@ -27,10 +27,12 @@ body {
   text-wrap: wrap;
   width: 710px;
   margin: 0;
+  font-weight: 700;
 }
 
 .credit {
   font-size: 15px;
+  font-weight: 400;
 }
 
 .gameBox {
@@ -78,6 +80,7 @@ body {
 .gameStatus {
   text-align: center;
   margin-top: 10px;
+  color: rgb(4, 84, 158);
   font-size: 20px;
 }
 
@@ -95,6 +98,7 @@ body {
   font-size: 40px;
   font-weight: 700;
   color: grey;
+  text-align: center;
 }
 
 .divider {
