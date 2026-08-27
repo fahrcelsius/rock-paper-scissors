@@ -12,9 +12,9 @@ body {
   font-family: sans-serif;
 }
 
-div {
-  /* outline: 1px solid gainsboro; */
-}
+/* div {
+  outline: 1px solid gainsboro;
+} */
 
 .container {
   display: flex;
@@ -69,9 +69,22 @@ div {
   font-size: 12px;
 }
 
-.boardBox {
+.boardContainer {
   display: flex;
+  flex-direction: column;
   height: 50%;
+}
+
+.gameStatus {
+  text-align: center;
+  margin-top: 10px;
+  font-size: 20px;
+}
+
+.boardBox {
+  flex-direction: row;
+  display: flex;
+  height: 100vh;
 }
 
 .side {
@@ -79,6 +92,9 @@ div {
   display: flex;
   justify-content: center;
   align-items: center;
+  font-size: 40px;
+  font-weight: 700;
+  color: grey;
 }
 
 .divider {
@@ -103,12 +119,14 @@ button {
   transition: 0.2s;
   cursor: pointer;
   background-color: rgb(238, 238, 238);
+  color: rgb(99, 99, 99);
 }
 
 button:hover {
   transform: translate(0, -5px);
   background-color: rgb(226, 226, 226);
   border: 1px solid rgb(199, 199, 199);
+  color: rgb(0, 0, 0);
 }
 
 .paper {
