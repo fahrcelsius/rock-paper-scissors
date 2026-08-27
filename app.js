@@ -1,18 +1,19 @@
 function getComputerChoice() {
-  let computerSide = Math.random();
-  if (computerSide <= 0.33) {
-    computerSide = "paper";
-  } else if (computerSide <= 0.66) {
-    computerSide = "rock";
+  let computerPick = Math.random();
+  if (computerPick <= 0.33) {
+    computerPick = "Paper";
+    computerSide.textContent = "Paper";
+    computerSide.style.color = "black";
+  } else if (computerPick <= 0.66) {
+    computerPick = "Rock";
+    computerSide.textContent = "Rock";
+    computerSide.style.color = "black";
   } else {
-    computerSide = "scissors";
+    computerPick = "Scissors";
+    computerSide.textContent = "Scissors";
+    computerSide.style.color = "black";
   }
-  return computerSide;
-}
-
-function getHumanChoice() {
-  let humanSide = prompt("please choose between rock, paper, and scissors");
-  return humanSide;
+  return computerPick;
 }
 
 function bothTurn() {
@@ -21,43 +22,72 @@ function bothTurn() {
   playRound(humanSelection, computerSelection);
 }
 
-let humanScore = 0;
-let computerScore = 0;
-
 function playRound(humanChoice, computerChoice) {
-  humanChoice = humanChoice.toLowerCase();
-  computerChoice = computerChoice.toLowerCase();
-  if (humanChoice === "rock" && computerChoice === "paper"
-    || humanChoice === "paper" && computerChoice === "scissors"
-    || humanChoice === "scissors" && computerChoice === "rock") {
-    alert(`You lose! Computer picked ${computerChoice}.`);
+  if (humanChoice === "Rock" && computerChoice === "Paper"
+    || humanChoice === "Paper" && computerChoice === "Scissors"
+    || humanChoice === "Scissors" && computerChoice === "Rock") {
+    gameStatus.textContent = "You Lose"
+    gameStatus.style.color = "rgb(184, 0, 0)";
     computerScore++;
-  } else if (humanChoice === "rock" && computerChoice === "scissors"
-    || humanChoice === "paper" && computerChoice === "rock"
-    || humanChoice === "scissors" && computerChoice === "paper") {
-    alert(`You win! Computer picked ${computerChoice}.`);
+    updateScoreDisplay()
+  } else if (humanChoice === "Rock" && computerChoice === "Scissors"
+    || humanChoice === "Paper" && computerChoice === "Rock"
+    || humanChoice === "Scissors" && computerChoice === "Paper") {
+    gameStatus.textContent = "You Win"
+    gameStatus.style.color = "rgb(45, 158, 4)"
     humanScore++;
-  } else if (computerChoice === humanChoice) {
-    alert(`A tie! You both picked ${humanChoice}.`);
+    updateScoreDisplay()
   } else {
-    alert(`You typed '${humanChoice}', please pick rock, paper, or scissors. The round will restarted`);
-    bothTurn();
+    gameStatus.textContent = "A Draw"
+    gameStatus.style.color = "rgb(4, 84, 158)";
+    updateScoreDisplay()
   }
 }
 
-// function playGame() {
-//   bothTurn();
-//   bothTurn();
-//   bothTurn();
-//   bothTurn();
-//   bothTurn();
-//   if (humanScore > computerScore) {
-//     alert(`You win! you: ${humanScore}, computer: ${computerScore}`);
-//   } else if (humanScore < computerScore) {
-//     alert(`You lose! computer: ${computerScore}, you: ${humanScore}`);
-//   } else {
-//     alert(`It's a tie! computer: ${computerScore}, you: ${humanScore}`);
-//   }
-// }
+// bothTurn();
 
-bothTurn();
+let humanScore = 0;
+let computerScore = 0;
+
+let playerPaper = document.querySelector(".paper");
+let playerRock = document.querySelector(".rock");
+let playerScissors = document.querySelector(".scissors");
+
+let playerSide = document.querySelector(".playerSide");
+let computerSide = document.querySelector(".computerSide");
+
+let gameStatus = document.querySelector(".gameStatus");
+
+let playerScoreValue = document.querySelector(".playerScore");
+let computerScoreValue = document.querySelector(".computerScore");
+
+function updateScoreDisplay() {
+  playerScoreValue.textContent = humanScore;
+  computerScoreValue.textContent = computerScore;
+}
+
+function playerChoice(value) {
+  playerSide.textContent = value;
+  playerSide.style.color = "black";
+  getComputerChoice();
+  const humanSelection = value; 
+  const computerSelection = getComputerChoice();
+  playRound(humanSelection, computerSelection);
+  if (humanScore >= 10) {
+    gameStatus.textContent = "YOU WON!";
+    removeHandler();
+  } else if (computerScore >= 10) {
+    gameStatus.textContent = "YOU LOSE!";
+    removeHandler();
+  }
+}
+
+function removeHandler() {
+  playerPaper.removeEventListener("click", () => playerChoice());
+}
+
+playerPaper.addEventListener("click", () => playerChoice("Paper"));
+
+playerRock.addEventListener("click", () => playerChoice("Rock"));
+
+playerScissors.addEventListener("click", () => playerChoice("Scissors"));
