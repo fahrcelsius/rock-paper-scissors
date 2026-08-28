@@ -47,7 +47,7 @@ function playRound(humanChoice, computerChoice) {
 // bothTurn();
 
 let humanScore = 0;
-let computerScore = 0;
+let computerScore = 4;
 
 let playerPaper = document.querySelector(".paper");
 let playerRock = document.querySelector(".rock");
@@ -60,6 +60,24 @@ let gameStatus = document.querySelector(".gameStatus");
 
 let playerScoreValue = document.querySelector(".playerScore");
 let computerScoreValue = document.querySelector(".computerScore");
+let outerGameBox = document.querySelector(".outerGameBox");
+
+let scoreLimit = 5;
+
+let paperHandler = () => playerChoice("Paper");
+let rockHandler = () => playerChoice("Rock");
+let scissorsHandler = () => playerChoice("Scissors");
+
+const finish = document.createElement("div");
+
+finish.classList.add("finish");
+finish.textContent = "finished";
+
+const finishBack = document.createElement("div");
+
+finishBack.classList.add("finishBack");
+outerGameBox.appendChild(finishBack);
+finishBack.appendChild(finish);
 
 function updateScoreDisplay() {
   playerScoreValue.textContent = humanScore;
@@ -73,21 +91,27 @@ function playerChoice(value) {
   const humanSelection = value; 
   const computerSelection = getComputerChoice();
   playRound(humanSelection, computerSelection);
-  if (humanScore >= 10) {
-    gameStatus.textContent = "YOU WON!";
+  roundLimit();
+}
+
+function roundLimit() {
+  if (humanScore === scoreLimit) {
+    gameStatus.textContent = "YOU WIN!";
     removeHandler();
-  } else if (computerScore >= 10) {
+  } else if (computerScore === scoreLimit) {
     gameStatus.textContent = "YOU LOSE!";
     removeHandler();
   }
 }
 
 function removeHandler() {
-  playerPaper.removeEventListener("click", () => playerChoice());
+  playerPaper.removeEventListener("click", paperHandler);
+  playerRock.removeEventListener("click", rockHandler);
+  playerScissors.removeEventListener("click", scissorsHandler);
 }
 
-playerPaper.addEventListener("click", () => playerChoice("Paper"));
+playerPaper.addEventListener("click", paperHandler);
 
-playerRock.addEventListener("click", () => playerChoice("Rock"));
+playerRock.addEventListener("click", rockHandler);
 
-playerScissors.addEventListener("click", () => playerChoice("Scissors"));
+playerScissors.addEventListener("click", scissorsHandler);
