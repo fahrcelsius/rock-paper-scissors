@@ -47,7 +47,7 @@ function playRound(humanChoice, computerChoice) {
 // bothTurn();
 
 let humanScore = 0;
-let computerScore = 4;
+let computerScore = 0;
 
 let playerPaper = document.querySelector(".paper");
 let playerRock = document.querySelector(".rock");
