@@ -71,13 +71,10 @@ let scissorsHandler = () => playerChoice("Scissors");
 const finish = document.createElement("div");
 
 finish.classList.add("finish");
-finish.textContent = "finished";
 
 const finishBack = document.createElement("div");
 
 finishBack.classList.add("finishBack");
-outerGameBox.appendChild(finishBack);
-finishBack.appendChild(finish);
 
 function updateScoreDisplay() {
   playerScoreValue.textContent = humanScore;
@@ -96,13 +93,45 @@ function playerChoice(value) {
 
 function roundLimit() {
   if (humanScore === scoreLimit) {
-    gameStatus.textContent = "YOU WIN!";
+    finish.textContent = "YOU WIN!";
+    finish.style.color = "rgb(45, 158, 4)";
+    outerGameBox.appendChild(finishBack);
+    finishBack.appendChild(finish);
+    gameStatus.textContent = "";
     removeHandler();
   } else if (computerScore === scoreLimit) {
-    gameStatus.textContent = "YOU LOSE!";
+    finish.textContent = "YOU LOSE!";
+    finish.style.color = "rgb(184, 0, 0)";
+    outerGameBox.appendChild(finishBack);
+    finishBack.appendChild(finish);
+    gameStatus.textContent = "";
     removeHandler();
   }
 }
+
+function resetScore() {
+  return humanScore = 0;
+  return computerScore = 0;
+}
+
+function resetGame() {
+  humanScore = 0;
+  computerScore = 0;
+  finishBack.remove();
+  playerScoreValue.textContent = humanScore;
+  computerScoreValue.textContent = computerScore;
+  gameStatus.textContent = "Make a move";
+  gameStatus.style.color = "black";
+  playerSide.textContent = "?";
+  computerSide.textContent = "?";
+  playerSide.style.color = "grey";
+  computerSide.style.color = "grey";
+  playerPaper.addEventListener("click", paperHandler);
+  playerRock.addEventListener("click", rockHandler);
+  playerScissors.addEventListener("click", scissorsHandler);
+}
+
+finishBack.addEventListener("dblclick", resetGame);
 
 function removeHandler() {
   playerPaper.removeEventListener("click", paperHandler);
@@ -111,7 +140,5 @@ function removeHandler() {
 }
 
 playerPaper.addEventListener("click", paperHandler);
-
 playerRock.addEventListener("click", rockHandler);
-
 playerScissors.addEventListener("click", scissorsHandler);
